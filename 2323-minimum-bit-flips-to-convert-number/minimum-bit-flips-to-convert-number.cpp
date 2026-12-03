@@ -2,12 +2,12 @@ class Solution {
 public:
     int minBitFlips(int start, int goal) {
         start = start^goal;
-        int c=0;
+        goal = 0;
         while(start!=0){
             if(start & 1)
-                c++;
+                goal++;
             start=start>>1;
         }
-        return c;
+        return goal;
     }
 };
