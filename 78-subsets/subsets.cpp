@@ -1,24 +1,21 @@
 class Solution {
 public:
-    vector<vector<int>> v;
-
-    void powset(vector<int>& nums, int i, vector<int>& curr) {
-        if (i == nums.size()) {
-            v.push_back(curr);
+    void powset(vector<int>& nums,vector<int>& list,vector<vector<int>>& lists,int i){
+        if(i == nums.size()){
+            lists.push_back(list);
             return;
         }
 
-        curr.push_back(nums[i]);
-        powset(nums, i + 1, curr);
+        list.push_back(nums[i]);
+        powset(nums,list,lists,i+1);
 
-        curr.pop_back();
-        powset(nums, i + 1, curr);
+        list.pop_back();
+        powset(nums,list,lists,i+1);
     }
-
     vector<vector<int>> subsets(vector<int>& nums) {
-        v.clear();
-        vector<int> curr;
-        powset(nums, 0, curr);
-        return v;
+        vector<vector<int>> lists;
+        vector<int> list;
+        powset(nums,list,lists,0);
+        return lists;
     }
 };
