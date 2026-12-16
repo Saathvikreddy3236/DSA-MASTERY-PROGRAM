@@ -1,23 +1,31 @@
 class Solution {
 public:
-    void subset(set<vector<int>>& lists,vector<int>& list,vector<int>& nums,int i){
-        if(i==nums.size()){
-            lists.insert(list);
-            return;
-        }
-        
-        list.push_back(nums[i]);
-        subset(lists,list,nums,i+1);
+    void subset(vector<vector<int>>& ans, vector<int>& list,
+                vector<int>& nums, int i) {
 
-        list.pop_back();
-        subset(lists,list,nums,i+1);
+        ans.push_back(list);
+
+        for(int j = i; j < nums.size(); j++) {
+
+            if(j > i && nums[j] == nums[j-1])
+                continue;
+
+            list.push_back(nums[j]);
+
+            subset(ans, list, nums, j+1);
+
+            list.pop_back();
+        }
     }
+
     vector<vector<int>> subsetsWithDup(vector<int>& nums) {
-        set<vector<int>> lists;
+        sort(nums.begin(), nums.end());
+
+        vector<vector<int>> ans;
         vector<int> list;
-        sort(nums.begin(),nums.end());
-        subset(lists,list,nums,0);
-        vector<vector<int>> lists1(lists.begin(),lists.end());
-        return lists1;
+
+        subset(ans, list, nums, 0);
+
+        return ans;
     }
 };
