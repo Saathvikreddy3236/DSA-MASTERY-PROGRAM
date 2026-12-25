@@ -1,33 +1,20 @@
 class Solution {
 public:
     int flipLights(int n, int presses) {
-        set<vector<bool>> states;
 
-        for (int mask = 0; mask < 16; mask++) {
-            int cnt = __builtin_popcount(mask);
+        if(presses == 0) return 1;
 
-            if (cnt > presses || (presses - cnt) % 2 != 0)
-                continue;
+        if(n == 1) return 2;
 
-            vector<bool> bulbs(n, true);
-
-            for (int i = 0; i < n; i++) {
-                if (mask & 1)
-                    bulbs[i] = !bulbs[i];
-
-                if ((mask & 2) && (i + 1) % 2 == 0)
-                    bulbs[i] = !bulbs[i];
-
-                if ((mask & 4) && (i + 1) % 2 == 1)
-                    bulbs[i] = !bulbs[i];
-
-                if ((mask & 8) && (i + 1) % 3 == 1)
-                    bulbs[i] = !bulbs[i];
-            }
-
-            states.insert(bulbs);
+        if(n == 2) {
+            if(presses == 1) return 3;
+            return 4;
         }
 
-        return states.size();
+        if(presses == 1) return 4;
+
+        if(presses == 2) return 7;
+
+        return 8;
     }
 };
